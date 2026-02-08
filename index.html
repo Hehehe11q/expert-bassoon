@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Bestie 💕</title>
+
+<style>
+body{
+    background: #fff0f6;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    padding-top:40px;
+    overflow-x:hidden;
+}
+
+h1{ color:#ff4d88; }
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{ background:#ff4d88; color:white; }
+#noBtn{ background:#ccc; }
+
+#cuteImg{
+    width:220px;
+}
+
+.balloon{
+    position:absolute;
+    font-size:30px;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    from{ transform:translateY(100vh);}
+    to{ transform:translateY(-10vh);}
+}
+
+.popupMsg{
+    position:absolute;
+    font-size:16px;
+    color:#ff3366;
+    font-weight:bold;
+    pointer-events:none;
+    user-select:none;
+    animation: fadeOut 1.2s forwards;
+}
+@keyframes fadeOut{
+    0%{opacity:1;}
+    100%{opacity:0; transform:translateY(-30px);}
+}
+</style>
+</head>
+
+<body>
+
+<img id="cuteImg" src="https://i.pinimg.com/736x/28/66/7a/28667a06eb9bb70ac457cc7bd7193d34.jpg">
+
+<h1>Will you be Galentine?? 💕</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<script>
+let noCount=0;
+let yesSize=18;
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+const compliments=[
+    "You are the bestest behen ever 💕",
+    "Life is better with you in it 🥹",
+    "You are my comfort human 🤭",
+    "I loveee uuu darlinggg 🤭🤭",
+    "You make everything fun 😭💖",
+    "I’m lucky to have you 💕",
+    "You understand me like no one else 🤍",
+    "Forever grateful for our friendship 🥹",
+    "You are stuck with me forever 😈",
+    "My life would be boring without you 😤💕"
+];
+
+const noTexts=["Are you sure? 😢","Pakka? 🥺","Soch lo... 😭","Last chance 😤"];
+
+noBtn.onclick=function(){
+    noCount++;
+    yesSize+=10;
+    yesBtn.style.fontSize=yesSize+"px";
+
+    if(noCount<noTexts.length){
+        noBtn.innerText=noTexts[noCount-1];
+    }else{
+        noBtn.style.display="none";
+    }
+}
+
+yesBtn.onclick=function(){
+    document.body.innerHTML=`
+    <h1>I LOVE YOU SO SO SO MUCH APPIE 💕</h1>
+    <p>Thank you for always being there for me, thank u so much for being the elder sister I never had, you’ll always be loved by me🎀😘</p>
+    <button onclick="showCompliment()">Click for sweet message 💌</button>
+    <p id="output"></p>
+    <p>Click anywhere on screen 👀</p>
+    `;
+    startBalloons();
+    startLovePopups();
+}
+
+function showCompliment(){
+    const msg=compliments[Math.floor(Math.random()*compliments.length)];
+    document.getElementById("output").innerHTML=msg;
+}
+
+function startBalloons(){
+    setInterval(()=>{
+        const b=document.createElement("div");
+        b.innerHTML="💖";
+        b.className="balloon";
+        b.style.left=Math.random()*100+"vw";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),6000);
+    },700);
+}
+
+function startLovePopups(){
+    document.body.addEventListener("click", function(e){
+        const messages=[
+            "We are sisters 💕",
+            "You are my safe space 🥹",
+            "Forever grateful for you 💌",
+            "We survived everything together 😭",
+            "You are irreplaceable 💖"
+        ];
+        const msg=document.createElement("div");
+        msg.className="popupMsg";
+        msg.style.left=e.pageX+"px";
+        msg.style.top=e.pageY+"px";
+        msg.innerText=messages[Math.floor(Math.random()*messages.length)];
+        document.body.appendChild(msg);
+        setTimeout(()=>msg.remove(),1200);
+    });
+}
+</script>
+
+</body>
+</html>
